@@ -1,1 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K1NG ESPORTS</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0A0A0F;--void:#0D0D15;--steel:#1A1A2E;
+  --gold:#C9A84C;--gold-light:#E8C76A;--gold-dim:#7A6230;
+  --white:#F0F0F0;--muted:#888888;--border:rgba(201,168,76,0.25);
+  --ok:#3ecf4f;--open:#e0793d;
+}
+html,body{background:var(--black) !important;color:var(--white);font-family:'Rajdhani',Arial,sans-serif;overflow-x:hidden;}
+::selection{background:var(--gold);color:var(--black);}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:2px}
+a{color:inherit;} button{font-family:inherit;}
+:focus-visible{outline:2px solid var(--gold-light); outline-offset:2px;}
+
+nav.topnav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:64px;background:rgba(10,10,15,0.92);border-bottom:1px solid var(--border);backdrop-filter:blur(8px);}
+.nav-logo{font-family:'Orbitron',Arial,sans-serif;font-weight:900;font-size:1.15rem;color:var(--gold);letter-spacing:0.1em;display:flex;align-items:center;gap:8px;background:none;border:none;cursor:pointer;}
+.nav-tabs{display:flex;gap:0.25rem;}
+.nav-tabs button{background:none;border:none;font-weight:600;font-size:0.82rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);padding:0.6rem 1.1rem;cursor:pointer;transition:color .2s;border-bottom:2px solid transparent;}
+.nav-tabs button:hover{color:var(--gold-light);}
+.nav-tabs button.active{color:var(--gold);border-bottom-color:var(--gold);}
+
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--gold);transition:transform .2s ease, opacity .2s ease;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+.dropdown{position:fixed;top:64px;right:0;z-index:99;background:var(--void);border:1px solid var(--border);border-right:none;min-width:200px;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s ease;}
+.dropdown.open{transform:translateX(0);}
+.dropdown button{background:none;border:none;border-bottom:1px solid var(--border);color:var(--muted);font-weight:600;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;text-align:left;padding:1rem 1.3rem;cursor:pointer;transition:color .2s,background .2s;}
+.dropdown button:last-child{border-bottom:none;}
+.dropdown button:hover{color:var(--gold-light);background:rgba(201,168,76,0.06);}
+.dropdown button.active{color:var(--gold);}
+
+.page{display:none;}
+.page.active{display:block;animation:fadeUp .5s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+.crown-wrap{display:flex;align-items:center;justify-content:center;margin-bottom:0.5rem;animation:crownDrop 1s cubic-bezier(0.22,1,0.36,1) both;}
+.crown-wrap svg{width:clamp(80px,13vw,130px);height:auto;filter:drop-shadow(0 0 20px rgba(201,168,76,0.5));}
+.cg{stroke:var(--gold);stroke-width:4.5;fill:none;stroke-linejoin:round;stroke-linecap:round;}
+.cb{stroke:var(--gold);stroke-width:4;fill:none;}
+.ce{stroke:#00d4ff;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:80 540;animation:arcB 2s linear infinite;filter:url(#ag);}
+.cf{stroke:#00d4ff;stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:55 315;animation:arcBand 2s linear infinite 1s;filter:url(#ag);}
+.gem{fill:var(--gold);}
+@keyframes crownDrop{from{opacity:0;transform:translateY(-30px) scale(0.85)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes arcB{from{stroke-dashoffset:0}to{stroke-dashoffset:-620}}
+@keyframes arcBand{from{stroke-dashoffset:0}to{stroke-dashoffset:-370}}
+
+.hero{min-height:74vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 1.5rem 3rem;background:var(--black);position:relative;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 40%,transparent 100%);}
+.hero-glow{position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(201,168,76,0.1) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-55%);pointer-events:none;}
+.eyebrow{font-weight:600;font-size:0.75rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);position:relative;z-index:1;margin-bottom:1rem;}
+.hero h1{font-family:'Orbitron',Arial,sans-serif;font-weight:900;font-size:clamp(2.4rem,8vw,5.6rem);line-height:0.95;letter-spacing:-0.02em;position:relative;z-index:1;background:linear-gradient(135deg,#F0F0F0 40%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:clamp(0.95rem,2.5vw,1.15rem);font-weight:500;color:var(--muted);max-width:520px;margin:1.4rem auto 0;position:relative;z-index:1;}
+.hero-btns{display:flex;gap:1rem;margin-top:2.2rem;flex-wrap:wrap;justify-content:center;position:relative;z-index:1;}
+.btn-gold,.btn-outline{font-weight:700;font-size:0.85rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.8rem 1.8rem;cursor:pointer;clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);display:inline-block;border:none;}
+.btn-gold{background:var(--gold);color:var(--black);}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-outline{background:transparent;color:var(--white);border:1px solid var(--border);}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold-light);}
+
+.marquee-wrap{background:var(--gold);padding:0.5rem 0;overflow:hidden;white-space:nowrap;}
+.marquee-track{display:inline-flex;animation:marquee 18s linear infinite;}
+.m-item{font-family:'Orbitron',Arial,sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--black);padding:0 2.2rem;}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){ .marquee-track{animation:none} }
+
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;max-width:1000px;margin:0 auto;}
+.quick-card{background:var(--void);border:1px solid var(--border);padding:2rem 1.6rem;position:relative;overflow:hidden;transition:border-color .2s,transform .2s;text-align:left;cursor:pointer;color:var(--white);}
+.quick-card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);}
+.quick-card:hover{border-color:var(--gold);transform:translateY(-3px);}
+.quick-tag{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:0.6rem;}
+.quick-title{font-family:'Orbitron',Arial,sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:0.5rem;}
+.quick-desc{font-size:0.85rem;color:var(--muted);line-height:1.5;}
+
+.highlight-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem;max-width:1000px;margin:0 auto;}
+.highlight-card{background:var(--void);border:1px solid var(--border);padding:2.2rem 1.8rem;text-align:center;position:relative;overflow:hidden;}
+.highlight-card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.highlight-num{font-family:'Orbitron',Arial,sans-serif;font-weight:900;font-size:clamp(2rem,5vw,2.8rem);color:var(--gold);line-height:1;}
+.highlight-label{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-top:0.6rem;}
+.highlight-sub{font-size:0.85rem;color:var(--muted);margin-top:0.6rem;}
+
+.overlay{position:fixed;inset:0;z-index:9999;background:var(--black);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;}
+.overlay.show{display:flex;}
+.overlay-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 40%,transparent 100%);}
+.gear-wrap{position:relative;z-index:1;margin-bottom:1.6rem;}
+.gear-wrap svg{width:clamp(70px,14vw,110px);height:auto;filter:drop-shadow(0 0 18px rgba(201,168,76,0.45));animation:spin 3.5s linear infinite;}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.overlay-eyebrow{font-weight:600;font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);position:relative;z-index:1;margin-bottom:0.9rem;}
+.overlay h2{font-family:'Orbitron',Arial,sans-serif;font-weight:900;font-size:clamp(1.8rem,6vw,3rem);position:relative;z-index:1;margin-bottom:0.9rem;}
+.overlay p{color:var(--muted);max-width:420px;position:relative;z-index:1;font-size:0.95rem;line-height:1.6;}
+.overlay-dots{display:flex;gap:6px;margin-top:1.6rem;position:relative;z-index:1;}
+.overlay-dots span{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:dotPulse 1.4s ease-in-out infinite;}
+.overlay-dots span:nth-child(2){animation-delay:.2s;}
+.overlay-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes dotPulse{0%,100%{opacity:0.25;transform:scale(0.8);}50%{opacity:1;transform:scale(1);}}
+@media (prefers-reduced-motion: reduce){ .gear-wrap svg{animation:none;} .overlay-dots span{animation:none;} }
+
+section.block{padding:clamp(3rem,8vw,5.5rem) clamp(1.5rem,5vw,5rem);}
+.stag{font-weight:600;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem;display:block;}
+.stitle{font-family:'Orbitron',Arial,sans-serif;font-weight:700;font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.1;margin-bottom:0.9rem;}
+.sbody{font-size:0.95rem;line-height:1.7;color:var(--muted);max-width:560px;}
+.inner{max-width:1000px;margin:0 auto;}
+
+.pinned{background:var(--void);border:1px solid var(--border);border-left:3px solid var(--gold);padding:2rem clamp(1.4rem,4vw,2.6rem);margin-bottom:2.4rem;position:relative;}
+.pinned .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;color:var(--black);background:var(--gold);padding:3px 9px;border-radius:2px;margin-bottom:14px;}
+.pinned h2{font-family:'Orbitron',Arial,sans-serif;font-size:1.5rem;margin-bottom:10px;}
+.pinned p{color:var(--white);max-width:60ch;line-height:1.6;}
+.pinned .meta{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--muted);margin-top:16px;letter-spacing:0.04em;}
+
+.feed{display:flex;flex-direction:column;border-top:1px solid var(--border);}
+.feed article{padding:1.4rem 0.25rem;border-bottom:1px solid var(--border);display:grid;grid-template-columns:110px 1fr;gap:20px;}
+.feed time{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--gold-dim);padding-top:4px;letter-spacing:0.08em;}
+.feed h3{font-family:'Orbitron',Arial,sans-serif;font-size:1.02rem;font-weight:700;margin-bottom:6px;}
+.feed p{color:var(--muted);max-width:56ch;line-height:1.6;}
+
+.team-section{background:var(--void);}
+.group-head{display:flex;align-items:baseline;gap:12px;margin:0 0 1.2rem;}
+.group-head:not(:first-of-type){margin-top:2.8rem;}
+.group-head h3{font-family:'Orbitron',Arial,sans-serif;font-size:1.1rem;}
+.group-head .count{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);}
+.roster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1.3rem;}
+
+.team-card{background:var(--steel);border:1px solid var(--border);padding:1.6rem 1.4rem;position:relative;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);}
+.team-card::after{content:'';position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 14px 14px 0;border-color:transparent var(--gold-dim) transparent transparent;}
+.tc-avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',Arial,sans-serif;font-weight:900;font-size:1.05rem;margin-bottom:0.9rem;border:2px solid var(--border);}
+.tc-avatar.founder{background:linear-gradient(135deg,var(--gold-dim),var(--steel));color:var(--gold);}
+.tc-avatar.comp{background:linear-gradient(135deg,#1a2e1a,var(--black));color:var(--ok);}
+.tc-role{font-size:0.63rem;letter-spacing:0.25em;text-transform:uppercase;display:block;margin-bottom:0.3rem;}
+.tc-role.founder{color:var(--gold);}
+.tc-role.comp{color:var(--ok);}
+.tc-tag{font-family:'Orbitron',Arial,sans-serif;font-weight:700;font-size:0.92rem;color:var(--white);}
+
+.team-card.open{background:transparent;border:1px dashed #4a4658;opacity:0.75;clip-path:none;display:flex;flex-direction:column;justify-content:center;}
+.team-card.open::after{display:none;}
+.tc-avatar.open-av{background:transparent;border-style:dashed;color:var(--open);font-size:1.3rem;}
+.tc-role.open-role{color:var(--open);display:flex;align-items:center;gap:6px;}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--open);display:inline-block;animation:pulse 1.8s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.35}}
+
+.status-section{background:var(--black);}
+.stat-row{margin:0 0 2.6rem;}
+.stat-row:last-of-type{margin-bottom:0;}
+.stat-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.8rem;gap:12px;flex-wrap:wrap;}
+.stat-top h3{font-family:'Orbitron',Arial,sans-serif;font-size:1.05rem;font-weight:700;}
+.stat-pct{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:1.1rem;color:var(--gold-light);}
+.stat-sub{font-size:0.85rem;color:var(--muted);margin-top:2px;}
+
+.meter{display:flex;gap:3px;height:20px;}
+.tick{flex:1;background:var(--steel);border:1px solid var(--border);position:relative;overflow:hidden;clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%);}
+.tick .fill{position:absolute;inset:0;background:linear-gradient(180deg,var(--gold-light),var(--gold));transform:scaleY(0);transform-origin:bottom;transition:transform .5s ease;}
+.tick.lit .fill{transform:scaleY(1);}
+
+.status-note{margin-top:3rem;border-top:1px solid var(--border);padding-top:1.4rem;display:flex;gap:14px;align-items:flex-start;}
+.status-note .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);margin-top:6px;flex-shrink:0;animation:pulse 2s infinite;}
+.status-note p{color:var(--muted);line-height:1.6;max-width:60ch;}
+
+footer{background:var(--void);border-top:1px solid var(--border);padding:1.6rem clamp(1.5rem,5vw,5rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:'Orbitron',Arial,sans-serif;font-weight:900;font-size:0.9rem;color:var(--gold);letter-spacing:0.1em;display:flex;align-items:center;gap:7px;}
+.footer-copy{font-size:0.75rem;letter-spacing:0.06em;color:var(--muted);}
+
+.nav-tabs{display:none;}
+.hamburger{display:flex;}
+
+@media(max-width:640px){
+  nav.topnav{padding:0 4vw;}
+  .feed article{grid-template-columns:1fr;gap:6px;}
+  .quick-grid{grid-template-columns:1fr;}
+  .highlight-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="maintenanceOverlay">
+  <div class="overlay-grid"></div>
+  <div class="gear-wrap">
+    <svg viewBox="0 0 100 100" fill="none">
+      <path fill="#C9A84C" d="M50 30a20 20 0 100 40 20 20 0 000-40zm0 32a12 12 0 110-24 12 12 0 010 24z"/>
+      <path fill="#C9A84C" d="M50 4l4 12h-8l4-12zm0 92l-4-12h8l-4 12zM4 50l12-4v8L4 50zm92 0l-12 4v-8l12 4zM17 17l11 6-6 6-5-12zm66 66l-11-6 6-6 5 12zM83 17l-6 11-6-6 12-5zM17 83l6-11 6 6-12 5z"/>
+    </svg>
+  </div>
+  <span class="overlay-eyebrow">Down for a moment</span>
+  <h2>Under Maintenance</h2>
+  <p>K1NG Esports is getting some work done behind the scenes. Check back shortly.</p>
+  <div class="overlay-dots"><span></span><span></span><span></span></div>
+</div>
+
+<div class="overlay" id="updatingOverlay">
+  <div class="overlay-grid"></div>
+  <div class="gear-wrap">
+    <svg viewBox="0 0 100 100" fill="none">
+      <path fill="#C9A84C" d="M50 30a20 20 0 100 40 20 20 0 000-40zm0 32a12 12 0 110-24 12 12 0 010 24z"/>
+      <path fill="#C9A84C" d="M50 4l4 12h-8l4-12zm0 92l-4-12h8l-4 12zM4 50l12-4v8L4 50zm92 0l-12 4v-8l12 4zM17 17l11 6-6 6-5-12zm66 66l-11-6 6-6 5 12zM83 17l-6 11-6-6 12-5zM17 83l6-11 6 6-12 5z"/>
+    </svg>
+  </div>
+  <span class="overlay-eyebrow">Fresh paint incoming</span>
+  <h2>Updating the Website</h2>
+  <p>We're rolling out some changes right now. The site will be back to normal in a bit.</p>
+  <div class="overlay-dots"><span></span><span></span><span></span></div>
+</div>
+
+
+<nav class="topnav">
+  <button class="nav-logo" data-page="main">
+    <svg style="width:18px;height:18px;" viewBox="0 0 200 170" fill="none">
+      <path d="M20 114 L20 50 L60 90 L100 18 L140 90 L180 50 L180 114 Z" fill="none" stroke="#C9A84C" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="100" cy="130" r="8" fill="#C9A84C"/>
+    </svg>
+    K1NG
+  </button>
+  <div class="nav-tabs" role="tablist" aria-label="Site sections">
+    <button class="active" data-page="main" role="tab" aria-selected="true">Main</button>
+    <button data-page="announcements" role="tab" aria-selected="false">Announcements</button>
+    <button data-page="team" role="tab" aria-selected="false">Team</button>
+    <button data-page="status" role="tab" aria-selected="false">Status</button>
+  </div>
+  <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="dropdown" id="dropdownMenu" role="menu" aria-label="Page menu">
+  <button class="active" data-page="main" role="menuitem">Main</button>
+  <button data-page="announcements" role="menuitem">Announcements</button>
+  <button data-page="team" role="menuitem">Team</button>
+  <button data-page="status" role="menuitem">Status</button>
+</div>
+
+<main>
+
+  <!-- ============ MAIN ============ -->
+  <section id="main" class="page active">
+    <div class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-glow"></div>
+
+      <div class="crown-wrap">
+        <svg viewBox="0 0 200 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="ag" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="3" result="b1"/>
+              <feGaussianBlur stdDeviation="8" result="b2"/>
+              <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="gg" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2" result="g"/>
+              <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <rect class="cb" x="20" y="114" width="160" height="32" rx="5" filter="url(#gg)"/>
+          <path class="cg" d="M20 114 L20 50 L60 90 L100 18 L140 90 L180 50 L180 114 Z" filter="url(#gg)"/>
+          <path class="ce" d="M20 114 L20 50 L60 90 L100 18 L140 90 L180 50 L180 114 Z"/>
+          <rect class="cf" x="20" y="114" width="160" height="32" rx="5"/>
+          <circle class="gem" cx="100" cy="130" r="7"/>
+          <circle class="gem" cx="60" cy="130" r="5" opacity="0.85"/>
+          <circle class="gem" cx="140" cy="130" r="5" opacity="0.85"/>
+          <circle cx="100" cy="18" r="5" fill="#C9A84C" filter="url(#gg)"/>
+          <circle cx="20" cy="50" r="4" fill="#C9A84C" filter="url(#gg)"/>
+          <circle cx="180" cy="50" r="4" fill="#C9A84C" filter="url(#gg)"/>
+        </svg>
+      </div>
+
+      <span class="eyebrow">Est. 2026 · Esports Organization</span>
+      <h1>K1NG<br>ESPORTS</h1>
+      <p class="hero-sub">The org is live. Core roster's locked in — now we're building the crew that runs it.</p>
+      <div class="hero-btns">
+        <button class="btn-gold" data-page="team">Meet the Roster</button>
+        <button class="btn-outline" data-page="status">See Status</button>
+      </div>
+    </div>
+
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <span class="m-item">K1NG Esports</span><span class="m-item">∙ Owned by Tazz &amp; Aj</span><span class="m-item">∙ Mod Applications Open</span><span class="m-item">∙ Compete. Build. Crown.</span>
+        <span class="m-item">K1NG Esports</span><span class="m-item">∙ Owned by Tazz &amp; Aj</span><span class="m-item">∙ Mod Applications Open</span><span class="m-item">∙ Compete. Build. Crown.</span>
+        <span class="m-item">K1NG Esports</span><span class="m-item">∙ Owned by Tazz &amp; Aj</span><span class="m-item">∙ Mod Applications Open</span><span class="m-item">∙ Compete. Build. Crown.</span>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="inner">
+        <span class="stag">Get Around</span>
+        <h2 class="stitle">Where to next</h2>
+        <p class="sbody" style="margin-bottom:2.2rem;">Latest news, the roster, and a live look at how the org is coming together.</p>
+        <div class="quick-grid">
+          <button class="quick-card" data-page="announcements">
+            <span class="quick-tag">Latest</span>
+            <div class="quick-title">Announcements</div>
+            <div class="quick-desc">News and updates from Tazz &amp; Aj, straight from the source.</div>
+          </button>
+          <button class="quick-card" data-page="team">
+            <span class="quick-tag">The Squad</span>
+            <div class="quick-title">Team</div>
+            <div class="quick-desc">Owners, competitive roster, and 4 open mod spots.</div>
+          </button>
+          <button class="quick-card" data-page="status">
+            <span class="quick-tag">Live Progress</span>
+            <div class="quick-title">Status</div>
+            <div class="quick-desc">How far along the Discord, team, and site are right now.</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:0;">
+      <div class="inner">
+        <span class="stag">The Numbers</span>
+        <h2 class="stitle">Where we stand</h2>
+        <div class="highlight-grid">
+          <div class="highlight-card">
+            <div class="highlight-num">0</div>
+            <div class="highlight-label">Tournament Wins</div>
+            <div class="highlight-sub">More coming soon 👀</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-num">Unreal</div>
+            <div class="highlight-label">Peak Rank</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ ANNOUNCEMENTS ============ -->
+  <section id="announcements" class="page">
+    <section class="block">
+      <div class="inner">
+        <span class="stag">The Feed</span>
+        <h2 class="stitle">Announcements</h2>
+        <p class="sbody" style="margin-bottom:2.2rem;">News and updates from the owners.</p>
+
+        <div class="pinned">
+          <span class="tag">PINNED</span>
+          <h2>K1NG Esports is officially live.</h2>
+          <p>The competitive roster is locked in, the Discord is standing, and this site just went live. Next up: building out the mod team so the server runs itself.</p>
+          <div class="meta">POSTED BY TAZZ &amp; AJ · OWNERS</div>
+        </div>
+
+        <div class="feed">
+          <article>
+            <time>ROSTER</time>
+            <div>
+              <h3>Competitive roster locked in</h3>
+              <p>Tazz, Aj, and Pluckzy are confirmed as the founding competitive lineup — the core the org is being built around.</p>
+            </div>
+          </article>
+          <article>
+            <time>RECRUITING</time>
+            <div>
+              <h3>Mod applications open — 4 spots</h3>
+              <p>We're starting from zero on the mod team, so all 4 spots are open. If you're active in the server and want to help run it, reach out to Tazz or Aj.</p>
+            </div>
+          </article>
+          <article>
+            <time>LAUNCH</time>
+            <div>
+              <h3>Discord server and website stood up</h3>
+              <p>Both the Discord and this site are online. Expect things to keep evolving as the team grows.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section id="team" class="page">
+    <section class="block team-section">
+      <div class="inner">
+        <span class="stag">The Org</span>
+        <h2 class="stitle">Team</h2>
+        <p class="sbody">Who runs K1NG, who plays for it, and who we're still looking for.</p>
+
+        <div class="group-head"><h3>Owners</h3><span class="count">2</span></div>
+        <div class="roster-grid">
+          <div class="team-card"><div class="tc-avatar founder">TZ</div><span class="tc-role founder">Owner</span><div class="tc-tag">Tazz</div></div>
+          <div class="team-card"><div class="tc-avatar founder">AJ</div><span class="tc-role founder">Owner</span><div class="tc-tag">Aj</div></div>
+        </div>
+
+        <div class="group-head"><h3>Competitive Roster</h3><span class="count">3</span></div>
+        <div class="roster-grid">
+          <div class="team-card"><div class="tc-avatar comp">TZ</div><span class="tc-role comp">Player</span><div class="tc-tag">Tazz</div></div>
+          <div class="team-card"><div class="tc-avatar comp">AJ</div><span class="tc-role comp">Player</span><div class="tc-tag">Aj</div></div>
+          <div class="team-card"><div class="tc-avatar comp">PL</div><span class="tc-role comp">Player</span><div class="tc-tag">Pluckzy</div></div>
+        </div>
+
+        <div class="group-head"><h3>Mod Team</h3><span class="count">0 / 4 filled</span></div>
+        <div class="roster-grid">
+          <div class="team-card open"><div class="tc-avatar open-av">+</div><span class="tc-role open-role"><span class="pulse-dot"></span>Open</span><div class="tc-tag" style="color:var(--muted);">Mod Slot 1</div></div>
+          <div class="team-card open"><div class="tc-avatar open-av">+</div><span class="tc-role open-role"><span class="pulse-dot"></span>Open</span><div class="tc-tag" style="color:var(--muted);">Mod Slot 2</div></div>
+          <div class="team-card open"><div class="tc-avatar open-av">+</div><span class="tc-role open-role"><span class="pulse-dot"></span>Open</span><div class="tc-tag" style="color:var(--muted);">Mod Slot 3</div></div>
+          <div class="team-card open"><div class="tc-avatar open-av">+</div><span class="tc-role open-role"><span class="pulse-dot"></span>Open</span><div class="tc-tag" style="color:var(--muted);">Mod Slot 4</div></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ STATUS ============ -->
+  <section id="status" class="page">
+    <section class="block status-section">
+      <div class="inner">
+        <span class="stag">Org Build</span>
+        <h2 class="stitle">Status</h2>
+        <p class="sbody" style="margin-bottom:2.4rem;">Where things stand right now across the pieces that make the org run.</p>
+
+        <div class="stat-row" data-target="80">
+          <div class="stat-top">
+            <div><h3>Discord Server</h3><p class="stat-sub">Core channels and roles are set up.</p></div>
+            <span class="stat-pct"><span class="count-num">0</span>%</span>
+          </div>
+          <div class="meter"></div>
+        </div>
+
+        <div class="stat-row" data-target="55">
+          <div class="stat-top">
+            <div><h3>Team</h3><p class="stat-sub">Competitive roster full · 0 of 4 mod spots filled.</p></div>
+            <span class="stat-pct"><span class="count-num">0</span>%</span>
+          </div>
+          <div class="meter"></div>
+        </div>
+
+        <div class="stat-row" data-target="95">
+          <div class="stat-top">
+            <div><h3>Website</h3><p class="stat-sub">Live, with a main, announcements, team, and status page.</p></div>
+            <span class="stat-pct"><span class="count-num">0</span>%</span>
+          </div>
+          <div class="meter"></div>
+        </div>
+
+        <div class="status-note">
+          <span class="dot"></span>
+          <p>All three are actively being worked on by Tazz and Aj. The biggest gap right now is the mod team — that's the top priority.</p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">
+    <svg style="width:15px;height:15px;" viewBox="0 0 200 170" fill="none">
+      <path d="M20 114 L20 50 L60 90 L100 18 L140 90 L180 50 L180 114 Z" fill="none" stroke="#C9A84C" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="100" cy="130" r="9" fill="#C9A84C"/>
+    </svg>
+    K1NG ESPORTS
+  </div>
+  <div class="footer-copy">Run by Tazz &amp; Aj</div>
+</footer>
+
+<script>
+  // ===== SITE MODE =====
+  // Change this to switch what visitors see:
+  //   'live'         -> normal site
+  //   'maintenance'  -> "Under Maintenance" overlay
+  //   'updating'     -> "Updating the Website" overlay
+  const SITE_MODE = 'live';
+
+  if(SITE_MODE === 'maintenance'){
+    document.getElementById('maintenanceOverlay').classList.add('show');
+  } else if(SITE_MODE === 'updating'){
+    document.getElementById('updatingOverlay').classList.add('show');
+  }
+
+  const tabs = document.querySelectorAll('.nav-tabs button');
+  const pages = document.querySelectorAll('.page');
+
+  function goTo(name){
+    document.querySelectorAll('.nav-tabs button, .dropdown button').forEach(b=>{
+      b.classList.toggle('active', b.dataset.page===name);
+      if(b.hasAttribute('aria-selected')) b.setAttribute('aria-selected', b.dataset.page===name);
+    });
+    pages.forEach(p=> p.classList.toggle('active', p.id===name));
+    if(name==='status') animateStatus();
+    window.scrollTo({top:0, behavior:'smooth'});
+    closeMenu();
+  }
+  document.querySelectorAll('[data-page]').forEach(el=> el.addEventListener('click', ()=> goTo(el.dataset.page)) );
+
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const dropdownMenu = document.getElementById('dropdownMenu');
+  function closeMenu(){
+    hamburgerBtn.classList.remove('open');
+    hamburgerBtn.setAttribute('aria-expanded','false');
+    dropdownMenu.classList.remove('open');
+  }
+  hamburgerBtn.addEventListener('click', ()=>{
+    const isOpen = dropdownMenu.classList.toggle('open');
+    hamburgerBtn.classList.toggle('open', isOpen);
+    hamburgerBtn.setAttribute('aria-expanded', isOpen);
+  });
+  document.addEventListener('click', (e)=>{
+    if(!dropdownMenu.contains(e.target) && !hamburgerBtn.contains(e.target)) closeMenu();
+  });
+
+  document.querySelectorAll('.meter').forEach(meter=>{
+    for(let i=0;i<24;i++){
+      const t=document.createElement('div');
+      t.className='tick';
+      t.innerHTML='<div class="fill"></div>';
+      meter.appendChild(t);
+    }
+  });
+
+  let statusAnimated = false;
+  function animateStatus(){
+    if(statusAnimated) return;
+    statusAnimated = true;
+    document.querySelectorAll('.stat-row').forEach(row=>{
+      const target = parseInt(row.dataset.target,10);
+      const ticks = row.querySelectorAll('.tick');
+      const litCount = Math.round((target/100)*ticks.length);
+      const numEl = row.querySelector('.count-num');
+      ticks.forEach((t,i)=>{ setTimeout(()=>{ if(i<litCount) t.classList.add('lit'); }, i*22); });
+      const start = performance.now();
+      const dur = 900;
+      function tick(now){
+        const p = Math.min(1,(now-start)/dur);
+        numEl.textContent = Math.round(p*target);
+        if(p<1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+</script>
+
+</body>
+</html>
 
